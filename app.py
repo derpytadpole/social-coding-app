@@ -7,6 +7,15 @@ from flask import Flask, jsonify
 app = Flask(__name__)
 
 
+@app.get("/api/version/<ip>")
+def version(ip):
+    try:
+        address = ipaddress.ip_address(ip)
+    except ValueError:
+        return jsonify(error="Invalid IP address"), 400
+    return jsonify(ip=str(address), version=address.version)
+
+
 @app.get("/api/status")
 def status():
     return jsonify(status="ok")
