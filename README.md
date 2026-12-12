@@ -7,6 +7,7 @@ A small REST API that the team extends through GitHub. Jenkins tests every chang
 | `GET /api/status` | `ok` when the API is running |
 | `GET /api/subnet/<ip>/<prefix>` | Network, broadcast address and usable hosts (IPv4) |
 | `GET /api/location/<ip>` | Country and city of a public IP address, from ipapi.co |
+| `GET /api/type/<ip>` | Whether an IP address is private or public |
 
 ## Run it on Windows
 
