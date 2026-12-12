@@ -48,6 +48,13 @@ class SubnetTests(unittest.TestCase):
         self.assertIn("error", reply.get_json())
 
 
+class FailingDemoTests(unittest.TestCase):
+    def test_wrong_host_count(self):
+        # Wrong on purpose: a /24 network has 254 usable hosts, not 256.
+        reply = app.test_client().get("/api/subnet/192.168.1.10/24")
+        self.assertEqual(reply.get_json()["usable_hosts"], 256)
+
+
 class LocationTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
