@@ -6,6 +6,18 @@ import requests
 from app import app
 
 
+class VersionTests(unittest.TestCase):
+    def test_both_versions(self):
+        for ip, version in (("8.8.8.8", 4), ("2001:db8::1", 6)):
+            with self.subTest(ip=ip):
+                reply = app.test_client().get(f"/api/version/{ip}")
+                self.assertEqual(reply.get_json()["version"], version)
+
+    def test_invalid_address(self):
+        reply = app.test_client().get("/api/version/hello")
+        self.assertEqual(reply.status_code, 400)
+
+
 class StatusTests(unittest.TestCase):
     def test_status(self):
         reply = app.test_client().get("/api/status")
