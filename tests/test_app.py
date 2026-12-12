@@ -48,6 +48,16 @@ class SubnetTests(unittest.TestCase):
         self.assertIn("error", reply.get_json())
 
 
+class MaskTests(unittest.TestCase):
+    def test_valid_prefix(self):
+        reply = app.test_client().get("/api/mask/24")
+        self.assertEqual(reply.get_json()["mask"], "255.255.255.0")
+
+    def test_invalid_prefix(self):
+        reply = app.test_client().get("/api/mask/33")
+        self.assertEqual(reply.status_code, 400)
+
+
 class LocationTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
