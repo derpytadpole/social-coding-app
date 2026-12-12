@@ -79,3 +79,13 @@ def location(ip):
     return jsonify(
         ip=str(address), country=data.get("country_name"), city=data.get("city")
     )
+
+
+@app.get("/api/type/<ip>")
+def ip_type(ip):
+    try:
+        address = ipaddress.ip_address(ip)
+    except ValueError:
+        return jsonify(error="Invalid IP address"), 400
+    kind = "public" if address.is_global else "private"
+    return jsonify(ip=str(address), type=kind)

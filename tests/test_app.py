@@ -103,5 +103,22 @@ class LocationTests(unittest.TestCase):
         get.assert_not_called()
 
 
+class TypeTests(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+
+    def test_private_address(self):
+        reply = self.client.get("/api/type/192.168.1.10")
+        self.assertEqual(reply.get_json()["type"], "private")
+
+    def test_public_address(self):
+        reply = self.client.get("/api/type/8.8.8.8")
+        self.assertEqual(reply.get_json()["type"], "public")
+
+    def test_invalid_address(self):
+        reply = self.client.get("/api/type/hello")
+        self.assertEqual(reply.status_code, 400)
+
+
 if __name__ == "__main__":
     unittest.main()
