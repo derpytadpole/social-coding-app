@@ -46,6 +46,15 @@ def subnet(ip, prefix):
     )
 
 
+
+@app.get("/api/mask/<int:prefix>")
+def mask(prefix):
+    if prefix > 32:
+        return jsonify(error="Prefix must be from 0 to 32"), 400
+    net = ipaddress.IPv4Network(f"0.0.0.0/{prefix}")
+    return jsonify(prefix=prefix, mask=str(net.netmask))
+
+
 @app.get("/api/location/<ip>")
 def location(ip):
     try:
