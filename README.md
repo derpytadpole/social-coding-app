@@ -8,6 +8,9 @@ A small REST API that the team extends through GitHub. Jenkins tests every chang
 | `GET /api/subnet/<ip>/<prefix>` | Network, broadcast address and usable hosts (IPv4) |
 | `GET /api/location/<ip>` | Country and city of a public IP address, from ipapi.co |
 | `GET /api/type/<ip>` | Whether an IP address is private or public |
+| `GET /api/version/<ip>` | Whether an IP address is version 4 or version 6 |
+| `GET /api/binary/<ip>` | An IPv4 address written in binary |
+| `GET /api/mask/<prefix>` | The subnet mask for a prefix from 0 to 32 |
 
 ## Run it on Windows
 
@@ -45,7 +48,15 @@ Never commit the token.
 
 Jenkins must run on Linux with `git`, `python3` and `python3-venv` installed. The official Jenkins Docker image does not include Python.
 
-1. Install the Pipeline, GitHub Branch Source and Credentials Binding plugins.
+To run it in Docker with Python and the plugins already installed:
+
+```
+docker compose -f jenkins/compose.yaml up -d --build
+```
+
+Jenkins opens at http://localhost:8080 and the deployed API at http://localhost:5001. Use `stop` instead of `up -d --build` to stop it; its data is kept. The deployed API does not restart with Jenkins, so run the `main` build again after a restart.
+
+1. Install the Pipeline, GitHub Branch Source and Credentials Binding plugins (skip this with Docker).
 2. Add two **Secret text** credentials: `webex-token` and `webex-room-id`.
 3. Add a GitHub token as a **Username with password** credential, so that Jenkins can read the repository and report results.
 4. Create a **Multibranch Pipeline**, choose **GitHub** as the branch source and select the repository.

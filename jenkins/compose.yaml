@@ -1,0 +1,16 @@
+name: social-coding-jenkins
+
+services:
+  jenkins:
+    build: .
+    restart: "no"
+    environment:
+      HOST: 0.0.0.0 # lets this computer reach the deployed API
+    ports:
+      - "127.0.0.1:8080:8080" # Jenkins
+      - "127.0.0.1:5001:5000" # deployed API
+    volumes:
+      - jenkins_home:/var/jenkins_home
+
+volumes:
+  jenkins_home:
