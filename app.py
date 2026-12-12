@@ -21,6 +21,16 @@ def status():
     return jsonify(status="ok")
 
 
+@app.get("/api/binary/<ip>")
+def binary(ip):
+    try:
+        address = ipaddress.IPv4Address(ip)
+    except ValueError:
+        return jsonify(error="Invalid IPv4 address"), 400
+    parts = [f"{part:08b}" for part in address.packed]
+    return jsonify(ip=str(address), binary=".".join(parts))
+
+
 @app.get("/api/subnet/<ip>/<int:prefix>")
 def subnet(ip, prefix):
     try:

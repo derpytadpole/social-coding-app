@@ -25,6 +25,18 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(reply.get_json(), {"status": "ok"})
 
 
+class BinaryTests(unittest.TestCase):
+    def test_valid_address(self):
+        reply = app.test_client().get("/api/binary/192.168.1.10")
+        self.assertEqual(
+            reply.get_json()["binary"], "11000000.10101000.00000001.00001010"
+        )
+
+    def test_invalid_address(self):
+        reply = app.test_client().get("/api/binary/hello")
+        self.assertEqual(reply.status_code, 400)
+
+
 class SubnetTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
